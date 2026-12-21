@@ -1,0 +1,7 @@
+// Ejemplo orientativo. Revisar antes de sincronizar una bóveda real.
+/.obsidian/workspace*.json
+/.git
+/.agents
+/.codex
+__pycache__
+
