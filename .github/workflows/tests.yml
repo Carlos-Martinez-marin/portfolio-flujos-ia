@@ -1,0 +1,22 @@
+name: Pruebas del portfolio
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Casos Python
+        run: |
+          python3 -B -m unittest discover -s 01-ragnarok -p 'test_*.py' -v
+          python3 -B -m unittest discover -s 03-nexus -p 'test_*.py' -v
+      - name: Matriz de candidaturas
+        run: node --test 02-candidaturas/matriz.test.mjs
