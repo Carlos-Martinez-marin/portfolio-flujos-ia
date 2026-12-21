@@ -1,3 +1,7 @@
+![Flujos de trabajo con IA](cabecera.svg)
+
+[![Pruebas automáticas](https://github.com/Carlos-Martinez-marin/portfolio-flujos-ia/actions/workflows/tests.yml/badge.svg)](https://github.com/Carlos-Martinez-marin/portfolio-flujos-ia/actions/workflows/tests.yml)
+
 # Portfolio de flujos de trabajo con IA
 
 Tres casos de trabajo asistido por IA. Cada caso explica el proyecto original, las decisiones humanas, las comprobaciones y una demostración reducida que puede ejecutarse con datos sintéticos.
