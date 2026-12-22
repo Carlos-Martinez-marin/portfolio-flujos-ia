@@ -33,6 +33,14 @@ La sincronización de listas es independiente de los catálogos. El canal de pub
 
 La IA ayudó a comparar fuentes y catálogos, revisar discrepancias, preparar pruebas y documentar entregas. Las decisiones sobre cambios ambiguos y la activación de una generación necesitan revisión. El sistema original conserva evidencias y huellas de las generaciones examinadas.
 
+### Decisiones documentadas
+
+El trabajo con IA incluyó plantear alternativas, contrastar resultados y revisar cambios. Las decisiones de aplicación y publicación quedaron sujetas a revisión humana.
+
+- **Restricciones y valores condicionados.** Se contrastaron costes base, modificadores y condiciones de composición con sus fuentes. Una diferencia ambigua debía revisarse antes de activar la generación. La demostración pública compara catálogos sintéticos por identificador.
+- **Sincronización de listas.** Se evaluaron alternativas de almacenamiento y se eligió Dropbox. El diseño compara el estado local, el remoto y la base conocida, conserva borrados explícitos y contempla conflictos. El código público no incluye las cuentas ni el sincronizador completo.
+- **Actualizaciones.** Se separaron las pruebas del canal estable. Un preflight histórico verificó formato, firma y huellas de contenedores temporales sobre la base existente. La aplicación y la reversión en dispositivos quedaron pendientes en esa prueba. La demostración pública verifica huellas, sin firmar ni publicar.
+
 ## Demostraciones públicas
 
 Las herramientas siguientes usan datos ficticios o leen únicamente la estructura de una carpeta indicada. No incluyen catálogos, credenciales, listas personales ni el código completo de la aplicación.
