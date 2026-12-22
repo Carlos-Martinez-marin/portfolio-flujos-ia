@@ -1,23 +1,57 @@
-# Ragnarok · control de entregas
+# Ragnarok · gestión de listas y actualizaciones
 
-## Proyecto original
+<img src="portada.png" alt="Ilustración conceptual de una aplicación de listas para PC y móvil" width="900">
 
-Ragnarok es una aplicación de gestión para PC y Android con actualizaciones de datos. El trabajo asistido por IA incluyó cotejar cambios con las fuentes, registrar discrepancias, probar candidatos y revisar la integridad de paquetes antes de publicarlos.
+*Ilustración conceptual generada con IA. La imagen no reproduce la interfaz real.*
 
-En un informe local de diciembre de 2026 se registraron 46 catálogos válidos y 454 cambios cotejados sin diferencias. El mismo informe conservó 34 elementos pendientes de revisión. Son resultados históricos documentados. No se vuelven a verificar aquí y no acreditan una publicación final.
+## El proyecto
 
-## Qué hace la demostración
+Ragnarok es una aplicación para gestionar listas de ejército de Warhammer 40K en PC y Android. Parte del motor de New Recruit e incorpora una interfaz adaptada, catálogos, herramientas de actualización y sincronización de listas con Dropbox.
 
-El módulo compara dos catálogos sintéticos por identificador y verifica las huellas SHA-256 de los archivos declarados en un manifiesto. Detecta archivos ausentes, adicionales y alterados. El ejemplo no firma ni publica paquetes y no contiene datos del juego.
+El inventario local de la copia examinada contiene **46 catálogos JSON y 102.391 identificadores distintos** en sus estructuras anidadas. El recuento incluye distintos tipos de objeto y referencias, por lo que no equivale al número de unidades jugables. El inventario público permite repetir el cálculo sobre una carpeta autorizada sin mostrar su contenido.
+
+## Funciones
+
+- **Listas de ejército** · creación y organización por facción, carpetas e importación de listas mediante el motor de base.
+- **Catálogos y capas de datos** · MFM y Faction Packs mantienen generaciones separadas. Las propuestas se contrastan con sus fuentes y se ensayan antes de activar cambios.
+- **Reglas oficiales** · biblioteca consultable por título o texto y referencias organizadas. La actualización registra versiones y bloquea cambios ambiguos para revisión.
+- **Sincronización con Dropbox** · intercambia listas mediante identificadores estables. Compara el estado local, el remoto y la base conocida, conserva borrados explícitos y permite resolver conflictos.
+- **Canal de actualizaciones** · el diseño usa publicaciones de GitHub, manifiestos, firma digital y huellas SHA-256. En QA, el cliente admite un token de lectura limitado al repositorio, protegido por el almacén del sistema y con caducidad local. Los tokens y claves privadas quedan fuera del repositorio.
+- **Recuperación** · se conservan generaciones anteriores y se comprueba la compatibilidad antes de restaurar o activar una capa.
+
+![Maqueta de un gestor de listas con datos ficticios](vista-listas.svg)
+
+La vista es una maqueta ilustrativa. No reproduce la interfaz real.
+
+## Cómo se relacionan los componentes
+
+![Esquema de actualización y sincronización](arquitectura.svg)
+
+La sincronización de listas es independiente de los catálogos. El canal de publicación y sus pruebas QA tienen alcances propios. Una prueba de transporte no acredita por sí sola una publicación estable de ambos clientes.
+
+## Trabajo asistido por IA
+
+La IA ayudó a comparar fuentes y catálogos, revisar discrepancias, preparar pruebas y documentar entregas. Las decisiones sobre cambios ambiguos y la activación de una generación necesitan revisión. El sistema original conserva evidencias y huellas de las generaciones examinadas.
+
+## Demostraciones públicas
+
+Las herramientas siguientes usan datos ficticios o leen únicamente la estructura de una carpeta indicada. No incluyen catálogos, credenciales, listas personales ni el código completo de la aplicación.
 
 ~~~sh
 python -B 01-ragnarok/qa_entrega.py --demo
+python -B 01-ragnarok/inventario.py --demo
 python -B -m unittest discover -s 01-ragnarok -p "test_*.py" -v
 ~~~
 
-También admite una carpeta y un manifiesto JSON propios mediante --verificar CARPETA MANIFIESTO. El manifiesto debe estar fuera de la carpeta verificada y contener una lista "archivos" con "ruta" y "sha256".
+Para contar la estructura de una carpeta propia de catálogos JSON
 
-## Uso de IA y revisión
+~~~sh
+python -B 01-ragnarok/inventario.py --ruta CARPETA
+~~~
 
-La IA ayudó a preparar comparaciones, analizar discrepancias y documentar pruebas. La decisión de publicar quedó condicionada a la revisión de evidencias y a la firma del sistema original. Esta demo no implementa esa firma ni acredita la validez de una entrega real.
+El verificador de entregas compara catálogos sintéticos y comprueba archivos frente a un manifiesto SHA-256. La demostración no firma ni publica paquetes. Para la aplicación original, las comprobaciones dependen de la generación, plataforma y evidencia disponible.
+
+## Límites
+
+Las marcas Warhammer 40K y New Recruit pertenecen a sus titulares. Este proyecto es independiente. No se distribuye contenido de terceros sin autorización. Las pruebas públicas ilustran partes del método y no acreditan el funcionamiento integral en producción.
 
