@@ -63,3 +63,39 @@ test("rechaza configuraciones y fechas imposibles", async () => {
   await assert.rejects(runMatrix({ ...options, concurrency: 0, searchPage: async () => ({ results: [] }) }));
 });
 
+test("una URL inválida impide declarar completa la búsqueda", async () => {
+  const result = await runMatrix({ ...options, terms: ["SOC"],
+    searchPage: async () => ({ results: [
+      { url: "https://ejemplo.test/a", date: "2026-12-20" },
+      { url: "sin-url", date: "2026-12-20" }
+    ], total: 2 })
+  });
+  assert.equal(result.complete, false);
+  assert.equal(result.queries[0].invalidRows, 1);
+  assert.equal(result.verified.length, 1);
+});
+
+test("una página corta con filas pendientes registra el error", async () => {
+  const result = await runMatrix({ ...options, terms: ["SOC"],
+    searchPage: async () => ({ results: [{ url: "https://ejemplo.test/a" }], total: 3 })
+  });
+  assert.equal(result.complete, false);
+  assert.match(result.queries[0].error.message, /Página incompleta/);
+});
+
+test("un total cambiante impide declarar completa la búsqueda", async () => {
+  const result = await runMatrix({ ...options, terms: ["SOC"],
+    searchPage: async ({ page }) => page === 1
+      ? { results: [{ url: "https://ejemplo.test/a" }, { url: "https://ejemplo.test/b" }], total: 3 }
+      : { results: [{ url: "https://ejemplo.test/c" }], total: 4 }
+  });
+  assert.equal(result.complete, false);
+  assert.equal(result.queries[0].error.page, 2);
+});
+
+test("también registra excepciones sin objeto Error", async () => {
+  const result = await runMatrix({ ...options, terms: ["SOC"], searchPage: async () => { throw null; } });
+  assert.equal(result.complete, false);
+  assert.equal(result.queries[0].error.message, "null");
+});
+

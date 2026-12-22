@@ -10,6 +10,8 @@ La matriz documentada usa 22 términos. El adaptador de Freehire es una sola fue
 
 La matriz incluida adapta funciones del código local. El proveedor es simulado y no accede a portales ni envía solicitudes. Conserva las apariciones de una misma oferta, separa fechas sin verificar y registra errores o límites de paginación.
 
+Las filas con URL inválida se contabilizan en `invalidRows` y la búsqueda queda incompleta. Si el proveedor comunica un total, una página corta con filas pendientes o un cambio de total también impiden marcarla como completa. Sin total, una página corta se interpreta como fin de resultados.
+
 ~~~sh
 node 02-candidaturas/matriz.mjs --demo
 node --test 02-candidaturas/matriz.test.mjs
