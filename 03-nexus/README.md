@@ -1,14 +1,32 @@
-# NEXUS · academia y sincronización
+# NEXUS · academia de ciberseguridad en Obsidian
 
-## Proyecto original
+<img src="portada.png" alt="Ilustración conceptual de notas enlazadas y sincronización" width="900">
 
-NEXUS es una bóveda de Obsidian para organizar estudio de ciberseguridad, prácticas, repasos y portfolio. ChatGPT Work puede trabajar con los archivos locales cuando tiene acceso autorizado. Un puente prepara instrucciones de contexto y archiva respuestas revisadas. La consola local no es un modelo de IA.
+*Ilustración conceptual generada con IA.*
 
-Syncthing se utilizó para sincronizar archivos entre PC y Android. El registro técnico de principios de diciembre documenta una nota enviada a la tablet, una edición de vuelta al PC y la apertura de la bóveda en Obsidian en Android. Esta demo no repite esa prueba ni certifica una conexión actual o fuera de la red.
+## El proyecto
 
-## Demostración
+NEXUS es una bóveda de Obsidian para estudiar ciberseguridad, organizar prácticas y preparar el portfolio. Reúne notas Markdown enlazadas, rutas de estudio, repasos, plantillas y registros de evaluación. ChatGPT Work puede trabajar con la carpeta local cuando se le concede acceso.
 
-boveda.py conserva funciones reducidas de la auditoría local de NEXUS para revisar enlaces y calcular repasos. puente.py adapta el intercambio de contexto y el archivado explícito a notas sintéticas. Los ensayos crean carpetas temporales. No llaman a modelos ni a servicios de red.
+## Funciones
+
+- **Estudio** · portada, rutas por materias, notas enlazadas, prácticas y referencias.
+- **Seguimiento** · plantillas, registro de errores y repasos, y paneles basados en propiedades de las notas.
+- **Puente de trabajo con IA** · prepara contexto seleccionado y permite archivar una respuesta revisada. La consola local no es un modelo.
+- **PC y tablet** · Syncthing sincroniza la carpeta autorizada entre Windows y Android. Una prueba documentada comprobó el envío de una nota a la tablet y una edición de vuelta al PC.
+- **Control de datos** · la bóveda y las notas personales permanecen fuera del repositorio público. La configuración de dispositivos y carpetas se realiza por separado.
+
+## Estructura y sincronización
+
+![Esquema de notas, revisión y sincronización](flujo.svg)
+
+![Maqueta de estudio con notas ficticias](vista-estudio.svg)
+
+La vista es una maqueta ilustrativa de la navegación. No es una captura de Obsidian.
+
+## Demostración pública
+
+Las herramientas incluidas trabajan con ejemplos sintéticos. Permiten revisar enlaces, calcular repasos y preparar o archivar contexto de forma explícita.
 
 ~~~sh
 python -B 03-nexus/boveda.py --demo
@@ -16,9 +34,9 @@ python -B 03-nexus/puente.py --demo
 python -B -m unittest discover -s 03-nexus -p "test_*.py" -v
 ~~~
 
-Para auditar enlaces de una carpeta propia sin modificarla, utiliza --ruta CARPETA. La detección de enlaces es una aproximación y no sustituye la resolución completa de Obsidian.
+Para revisar enlaces de una carpeta autorizada se puede utilizar el parámetro --ruta. La detección es aproximada y no sustituye la resolución completa de Obsidian.
 
-## Revisión y privacidad
+## Uso de IA y límites
 
-La persona selecciona la nota y revisa la respuesta antes de archivarla. Los archivos sincronizados pueden contener información privada. stignore-ejemplo.txt es una muestra para revisar, no una política completa de seguridad. La identificación de dispositivos y la autorización de carpetas deben configurarse por separado. No se publica la bóveda original ni datos de los dispositivos.
+Work sirve de apoyo docente y de edición con acceso autorizado. La persona revisa lo que se incorpora a la bóveda. La demostración no llama a modelos ni a Syncthing y no demuestra una conexión actual. La bóveda original y los datos de dispositivos quedan fuera de esta publicación.
 

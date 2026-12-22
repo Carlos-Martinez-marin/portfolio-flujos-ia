@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="398" viewBox="0 0 900 398" role="img" aria-labelledby="t d">
+<title id="t">Maqueta de la academia NEXUS</title>
+<desc id="d">Ejemplo ficticio de una portada con rutas, notas enlazadas y próximos repasos.</desc>
+<rect width="900" height="398" rx="18" fill="#101e29"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="24" y="34" fill="#f3f8fa" font-size="21" font-weight="700">NEXUS · vista ilustrativa</text>
+<text x="24" y="58" fill="#9db5c2" font-size="14">Maqueta de estudio con notas ficticias</text>
+<rect x="22" y="78" width="856" height="296" rx="14" fill="#142735" stroke="#304958"/>
+<path d="M22 116 H878" stroke="#304958"/>
+<circle cx="40" cy="97" r="5" fill="#f2b75e"/><circle cx="57" cy="97" r="5" fill="#55ddc5"/><circle cx="74" cy="97" r="5" fill="#7892a0"/>
+<text x="103" y="103" fill="#d5e5ea" font-size="15">Centro de estudio</text>
+<rect x="36" y="132" width="184" height="222" rx="10" fill="#10212d"/>
+<text x="50" y="158" fill="#91aebb" font-size="13">NAVEGACIÓN</text>
+<rect x="47" y="174" width="162" height="34" rx="7" fill="#1b4a47"/>
+<g fill="#d3e8ec" font-size="15"><text x="58" y="196">Inicio</text><text x="58" y="232">Fundamentos</text><text x="58" y="268">Laboratorio</text><text x="58" y="304">Repasos</text></g>
+<text x="244" y="157" fill="#f3f8fa" font-size="20" font-weight="700">Ruta de estudio</text>
+<g fill="#203849" stroke="#304f60"><rect x="244" y="176" width="190" height="68" rx="9"/><rect x="454" y="176" width="190" height="68" rx="9"/><rect x="244" y="268" width="190" height="68" rx="9"/></g>
+<path d="M434 210 H454 M339 244 V268" stroke="#f2b75e" stroke-width="2"/>
+<g fill="#d9e8ed" font-size="15"><text x="258" y="203">Redes</text><text x="468" y="203">Eventos</text><text x="258" y="295">Práctica</text></g>
+<g fill="#9db5c2" font-size="12"><text x="258" y="225">Nota enlazada</text><text x="468" y="225">Nota enlazada</text><text x="258" y="317">Ejercicio</text></g>
+<rect x="668" y="176" width="192" height="160" rx="10" fill="#173b39" stroke="#347466"/>
+<text x="685" y="206" fill="#75e8d2" font-size="14" font-weight="700">REPASOS</text>
+<text x="685" y="238" fill="#f3f8fa" font-size="15">Tarjetas pendientes</text>
+<path d="M685 253 H842" stroke="#347466"/>
+<text x="685" y="282" fill="#d5e5ea" font-size="14">Revisar respuesta</text>
+<text x="685" y="305" fill="#a5c1c8" font-size="12">Guardar tras revisión</text>
+</g></svg>
+
