@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="296" viewBox="0 0 936 296" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Búsqueda de candidaturas</title>
+  <desc id="descripcion">De la consulta a una decisión humana. Verificar condiciones y destino antes de presentar la candidatura</desc>
+  <defs>
+    <linearGradient id="fondo" x2="1" y2="1"><stop stop-color="#10212d"/><stop offset="1" stop-color="#0b1620"/></linearGradient>
+    <marker id="flecha" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#f6b95e"/></marker>
+  </defs>
+  <rect width="936" height="296" rx="20" fill="url(#fondo)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+  <text x="26" y="38" fill="#f3f8fa" font-size="25" font-weight="700">Búsqueda de candidaturas</text>
+  <text x="26" y="65" fill="#9bb6c3" font-size="16">De la consulta a una decisión humana</text>
+  
+  <rect x="26" y="90" width="206" height="116" rx="14" fill="#192b3a" stroke="#315164"/>
+  <circle cx="51" cy="115" r="13" fill="#55ddc5"/>
+  <text x="51" y="120" text-anchor="middle" fill="#10212a" font-size="13" font-weight="700">1</text>
+  <text x="43" y="151" fill="#f3f8fa" font-size="19" font-weight="700">Consultas</text>
+  <text x="43" y="176" fill="#c1d3dc" font-size="16">22 términos</text>
+  <text x="43" y="195" fill="#c1d3dc" font-size="16">documentados</text><path d="M234 148 h14" stroke="#f6b95e" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <rect x="251" y="90" width="206" height="116" rx="14" fill="#192b3a" stroke="#315164"/>
+  <circle cx="276" cy="115" r="13" fill="#55ddc5"/>
+  <text x="276" y="120" text-anchor="middle" fill="#10212a" font-size="13" font-weight="700">2</text>
+  <text x="268" y="151" fill="#f3f8fa" font-size="19" font-weight="700">Fuente</text>
+  <text x="268" y="176" fill="#c1d3dc" font-size="16">Adaptador de</text>
+  <text x="268" y="195" fill="#c1d3dc" font-size="16">Freehire</text><path d="M459 148 h14" stroke="#f6b95e" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <rect x="476" y="90" width="206" height="116" rx="14" fill="#192b3a" stroke="#315164"/>
+  <circle cx="501" cy="115" r="13" fill="#55ddc5"/>
+  <text x="501" y="120" text-anchor="middle" fill="#10212a" font-size="13" font-weight="700">3</text>
+  <text x="493" y="151" fill="#f3f8fa" font-size="19" font-weight="700">Matriz</text>
+  <text x="493" y="176" fill="#c1d3dc" font-size="16">Agrupa ofertas</text>
+  <text x="493" y="195" fill="#c1d3dc" font-size="16">y registra fallos</text><path d="M684 148 h14" stroke="#f6b95e" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <rect x="701" y="90" width="206" height="116" rx="14" fill="#192b3a" stroke="#315164"/>
+  <circle cx="726" cy="115" r="13" fill="#55ddc5"/>
+  <text x="726" y="120" text-anchor="middle" fill="#10212a" font-size="13" font-weight="700">4</text>
+  <text x="718" y="151" fill="#f3f8fa" font-size="19" font-weight="700">Revisión</text>
+  <text x="718" y="176" fill="#c1d3dc" font-size="16">IA prepara</text>
+  <text x="718" y="195" fill="#c1d3dc" font-size="16">borradores</text>
+  <rect x="26" y="226" width="884" height="48" rx="12" fill="#16342f" stroke="#347466"/>
+  <text x="42" y="246" fill="#55ddc5" font-size="14" font-weight="700">Decisión humana</text>
+  <text x="42" y="265" fill="#deebe8" font-size="15">Verificar condiciones y destino antes de presentar la candidatura</text>
+  </g>
+</svg>

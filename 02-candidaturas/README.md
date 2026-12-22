@@ -1,27 +1,37 @@
-# Candidaturas · búsqueda asistida
+# Candidaturas · búsqueda de empleo asistida
 
-## Proyecto original
+<img src="portada.png" alt="Ilustración conceptual de filtrado y revisión de ofertas" width="900">
 
-La instalación local adapta el marco abierto [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search), de Mads Lorentzen, para una búsqueda de empleo en España. El marco usa agentes de IA para leer ofertas, contrastarlas con el perfil y preparar borradores. El código local añade una matriz de consultas, comprobación de fuentes disponibles y registro de resultados.
+*Ilustración conceptual generada con IA.*
 
-La matriz documentada usa 22 términos. El adaptador de Freehire es una sola fuente agregadora y puede consultar España y, opcionalmente, remoto global. Sus resultados requieren verificar ubicación, fechas y condiciones. Una ruta configurada no equivale a una fuente consultada. Un borrador tampoco equivale a una solicitud enviada.
+## El proyecto
 
-## Demostración
+Este flujo adapta el marco abierto [AI Job Search](https://github.com/ai-job-search-dev/ai-job-search) de Mads Lorentzen a una búsqueda de empleo en España. El marco emplea agentes de IA para evaluar ofertas frente a un perfil y preparar borradores de candidatura. La adaptación añade una matriz de consultas y comprobaciones de cobertura.
 
-La matriz incluida adapta funciones del código local. El proveedor es simulado y no accede a portales ni envía solicitudes. Conserva las apariciones de una misma oferta, separa fechas sin verificar y registra errores o límites de paginación.
+## Qué hace
 
-Las filas con URL inválida se contabilizan en `invalidRows` y la búsqueda queda incompleta. Si el proveedor comunica un total, una página corta con filas pendientes o un cambio de total también impiden marcarla como completa. Sin total, una página corta se interpreta como fin de resultados.
+- Busca mediante una matriz documentada de **22 términos** relacionados con los puestos objetivo.
+- Consulta el adaptador de Freehire como fuente agregadora, con alcance España y una opción remota global. Cada consulta debe confirmar ubicación, fecha y condiciones.
+- Agrupa apariciones de una misma oferta y conserva su procedencia.
+- Registra errores, límites de paginación y resultados que no se pueden validar.
+- Prepara información para que una persona revise el encaje y decida si presenta la candidatura.
+
+## Recorrido del trabajo
+
+![Flujo de búsqueda y revisión](flujo.svg)
+
+## Demostración pública
+
+La matriz usa un proveedor simulado. No consulta portales, no invoca un modelo y no envía candidaturas. Incluye pruebas para duplicados, URLs inválidas y páginas incompletas.
 
 ~~~sh
 node 02-candidaturas/matriz.mjs --demo
 node --test 02-candidaturas/matriz.test.mjs
 ~~~
 
-El modelo del proyecto original participa en la evaluación y redacción. Esta demostración cubre la parte determinista de la búsqueda y no invoca un modelo. Los datos son ficticios.
+La demostración permite examinar la parte determinista del proceso. Un borrador o una oferta localizada no acreditan un envío. La confirmación se comprueba en el destino.
 
-## Atribución y revisión
+## Uso de IA y atribución
 
-El marco de origen se distribuye bajo licencia MIT. Se conserva el aviso en LICENSE-base.txt. El código de la matriz local se ha reducido y adaptado para pruebas sin conexión. No se incluyen perfiles, CV, cartas, cuentas ni registros de candidaturas reales.
-
-La persona revisa los hechos y las condiciones antes de presentar una candidatura. El estado de envío se confirma en el destino.
+La IA participa en la evaluación y redacción del flujo original. La persona comprueba requisitos y decide qué enviar. El código de base conserva su aviso de licencia MIT en [LICENSE-base.txt](LICENSE-base.txt). No se publican CV, cartas, cuentas ni registros de candidaturas reales.
 
